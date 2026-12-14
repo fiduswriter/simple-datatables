@@ -1,5 +1,9 @@
 ## Upgrading
 
+### Unreleased
+
+- Fix the CSV import documentation to call `convertCSV` and use a runnable sample.
+
 ### From 10.3.x to 10.4.0
 
 - New `rows.clear()` method removes all rows and resets search state, so a
