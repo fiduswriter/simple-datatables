@@ -93,16 +93,8 @@ const convertedData = convertJSON({
 dataTable.insert(convertedData)
 ```
 
-or `csv` strings:
-
-```text
-Name,Ext.,City,Start Date
-Hammett Gordon,8101,Wah,1998/06/09
-Kyra Moses,3796,Quenast,1998/07/07
-Kelly Cameron,4836,Fontaine-Valmont,1999/02/07
-Theodore Duran,8971,Dhanbad,1999/04/07
-...
-```
+You can also import CSV text. Download the [four-row service requests CSV](https://spreadsheettoapp.ai/examples/service-requests.csv)
+and serve it as `service-requests.csv` alongside the page containing `#myTable`.
 
 ```javascript
 import {
@@ -110,11 +102,20 @@ import {
   convertCSV
 } from "simple-datatables"
 const dataTable = new DataTable("#myTable")
-const convertedData = convertJSON({
-  data: // the above CSV string,
+const response = await fetch("./service-requests.csv")
+if (!response.ok) {
+  throw new Error(`Could not load the CSV (${response.status})`)
+}
+const text = await response.text()
+const convertedData = convertCSV({
+  data: text.replace(/\r\n/g, "\n").replace(/\n$/, ""),
   headings: true,
   columnDelimiter: ",",
   lineDelimiter: "\n"
 })
 dataTable.insert(convertedData)
 ```
+
+The sample loads four requests under five headings. `convertCSV` splits on the
+two delimiters directly, so use a CSV parser before calling `insert()` if a
+quoted cell can contain a column delimiter or a line break.
