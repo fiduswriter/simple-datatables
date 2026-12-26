@@ -870,7 +870,7 @@ export class DataTable {
                 }
                 const ignorePunctuation = column.ignorePunctuation ?? this.options.ignorePunctuation
                 if (ignorePunctuation) {
-                    columnQueries = columnQueries.map(query => query.replace(/[.,/#!$%^&*;:{}=-_`~()]/g, ""))
+                    columnQueries = columnQueries.map(query => query.replace(/[.,/#!$%^&*;:{}=\-_`~()>?@[\]\\]/g, ""))
                 }
                 return columnQueries
             }
@@ -907,7 +907,7 @@ export class DataTable {
                     }
                     const ignorePunctuation = column?.ignorePunctuation ?? this.options.ignorePunctuation
                     if (ignorePunctuation) {
-                        content = content.replace(/[.,/#!$%^&*;:{}=-_`~()]/g, "")
+                        content = content.replace(/[.,/#!$%^&*;:{}=\-_`~()>?@[\]\\]/g, "")
                     }
                 }
                 const searchItemSeparator = column?.searchItemSeparator || this.options.searchItemSeparator

@@ -1,5 +1,10 @@
 ## Upgrading
 
+### Unreleased
+
+- Fixed: with `ignorePunctuation`, search no longer strips capital letters when
+  `sensitivity` is `accent`, `case` or `variant`, and it now ignores hyphens.
+
 ### From 10.3.x to 10.4.0
 
 - New `rows.clear()` method removes all rows and resets search state, so a
