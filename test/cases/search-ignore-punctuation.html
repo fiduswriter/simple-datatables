@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Searching with ignorePunctuation</title>
+    </head>
+    <body>
+        <h1>Searching with ignorePunctuation</h1>
+        <pre id="results">Running tests...</pre>
+
+        <table id="case-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Bob</td>
+                </tr>
+                <tr>
+                    <td>Rob</td>
+                </tr>
+                <tr>
+                    <td>X-ray</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <script type="module">
+            import {DataTable} from "../../dist/module.js"
+
+            (async () => {
+                const results = document.getElementById("results")
+                let failed = false
+                const check = (name, condition, extra = "") => {
+                    if (!condition) {
+                        failed = true
+                    }
+                    results.textContent += `\n${condition ? "PASS" : "FAIL"}: ${name}${extra ? ` (${extra})` : ""}`
+                }
+                const whenReady = dt => new Promise(resolve => {
+                    if (dt.initialized) {
+                        resolve()
+                        return
+                    }
+                    dt.on("datatable.init", () => setTimeout(resolve, 0))
+                })
+
+                const dt = new DataTable("#case-table", {
+                    paging: false,
+                    sensitivity: "case"
+                })
+                await whenReady(dt)
+                const found = () => Array.from(dt.dom.querySelectorAll("tbody tr td")).map(td => td.textContent).join(",")
+
+                dt.search("Bob")
+                check("Capital letters are kept", found() === "Bob", found())
+                dt.search("xray")
+                check("Case still matters", found() !== "X-ray", found())
+                dt.search("Xray")
+                check("Hyphen is ignored", found() === "X-ray", found())
+
+                results.textContent += failed ? "\nSome tests failed! ✗" : "\nAll tests passed! ✓"
+            })()
+        </script>
+    </body>
+</html>

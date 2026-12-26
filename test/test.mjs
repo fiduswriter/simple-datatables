@@ -340,6 +340,16 @@ describe("Integration tests pass", function() {
         assert(text.includes("All tests passed! ✓"), text)
     })
 
+    it("keeps capital letters when ignoring punctuation in searches", async () => {
+        await driver.get(`${baseUrl}tests/search-ignore-punctuation.html`)
+        await waitForTestCompletion(driver, testWait)
+
+        const results = await driver.findElement(webdriver.By.id("results"))
+        const text = await results.getText()
+
+        assert(text.includes("All tests passed! ✓"), text)
+    })
+
     it("sorts using the full data-order attribute value", async () => {
         await driver.get(`${baseUrl}tests/data-order-sorting.html`)
         await waitForTestCompletion(driver, testWait)
